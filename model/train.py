@@ -4,7 +4,7 @@ import joblib
 
 from sklearn.linear_model import LinearRegression
 from sklearn.ensemble import RandomForestRegressor
-from sklearn.metrics import r2_score, mean_absolute_error
+from sklearn.metrics import r2_score, mean_absolute_error, mean_squared_error
 from sklearn.model_selection import train_test_split
 
 # 1. 读取每日销售额数据
@@ -46,10 +46,12 @@ for name, model in models.items():
 
     score = r2_score(y_test, predictions)
     mae = mean_absolute_error(y_test, predictions)
+    rmse = mean_squared_error(y_test, predictions) ** 0.5
 
     print("\n模型：", name)
     print("R²：", round(score, 3))
     print("平均绝对误差：", round(mae, 2))
+    print("RMSE：", round(rmse, 2))
 
     if score > best_score:
         best_score = score
